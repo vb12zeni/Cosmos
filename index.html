@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Космос | Бесконечное путешествие</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-theme="dark">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+
+    <!-- ФОН -->
+    <div class="galaxy"></div>
+    <div class="sky">
+        <div class="layer1"></div>
+        <div class="layer2"></div>
+    </div>
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="aurora aurora-3"></div>
+
+    <!-- Созвездия -->
+    <div class="constellation">
+        <svg viewBox="0 0 1000 800" preserveAspectRatio="none">
+            <line x1="100" y1="150" x2="250" y2="100" />
+            <line x1="250" y1="100" x2="400" y2="180" />
+            <line x1="400" y1="180" x2="550" y2="120" />
+            <line x1="550" y1="120" x2="700" y2="200" />
+            <line x1="700" y1="200" x2="850" y2="150" />
+            <line x1="200" y1="600" x2="350" y2="550" />
+            <line x1="350" y1="550" x2="500" y2="650" />
+            <line x1="500" y1="650" x2="650" y2="580" />
+            <circle cx="100" cy="150" r="2" />
+            <circle cx="250" cy="100" r="2" />
+            <circle cx="400" cy="180" r="2" />
+            <circle cx="550" cy="120" r="2" />
+            <circle cx="700" cy="200" r="2" />
+            <circle cx="850" cy="150" r="2" />
+            <circle cx="200" cy="600" r="2" />
+            <circle cx="350" cy="550" r="2" />
+            <circle cx="500" cy="650" r="2" />
+            <circle cx="650" cy="580" r="2" />
+        </svg>
+    </div>
+
+    <!-- Туманности -->
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <div class="nebula nebula-3"></div>
+    <div class="nebula nebula-4"></div>
+
+    <!-- Звездопад -->
+    <div class="starfall">
+        <div class="shooting-star" style="--delay: 0s; --x: 20%; --y: 10%;"></div>
+        <div class="shooting-star" style="--delay: 3s; --x: 60%; --y: 5%;"></div>
+        <div class="shooting-star" style="--delay: 6s; --x: 40%; --y: 20%;"></div>
+        <div class="shooting-star" style="--delay: 9s; --x: 80%; --y: 15%;"></div>
+        <div class="shooting-star" style="--delay: 12s; --x: 10%; --y: 25%;"></div>
+    </div>
+
+    <!-- Астероиды -->
+    <div class="asteroid asteroid-1"></div>
+    <div class="asteroid asteroid-2"></div>
+    <div class="asteroid asteroid-3"></div>
+    <div class="asteroid asteroid-4"></div>
+    <div class="asteroid asteroid-5"></div>
+
+    <!-- Кометы -->
+    <div class="comet comet-1"></div>
+    <div class="comet comet-2"></div>
+    <div class="comet comet-3"></div>
+
+    <!-- Ракета и НЛО -->
+    <div class="rocket-flying">🚀</div>
+    <div class="ufo-flying">🛸</div>
+
+    <!-- Солнце -->
+    <div class="sun-wrap" style="top: 8%; left: 42%; opacity: 0.85;">
+        <div class="sun"></div>
+        <div class="eclipse"></div>
+    </div>
+
+    <!-- ============================================================
+         ПЛАНЕТЫ — ОБНОВЛЁННЫЕ
+         ============================================================ -->
+
+    <!-- Юпитер с бурями -->
+    <div class="planet-wrap" style="top: 6%; left: 4%; opacity: 0.55; animation-delay: -6s;">
+        <div class="planet jupiter">
+            <div class="planet-atmosphere"></div>
+            <div class="jupiter-spot"></div>
+        </div>
+    </div>
+
+    <!-- Марс -->
+    <div class="planet-wrap" style="top: 14%; right: 4%;">
+        <div class="planet mars">
+            <div class="planet-atmosphere"></div>
+            <div class="mars-canyon"></div>
+            <div class="mars-polar"></div>
+        </div>
+    </div>
+
+    <!-- Земля с луной -->
+    <div class="planet-wrap" style="top: 42%; left: 2%;">
+        <div class="planet earth">
+            <div class="planet-atmosphere"></div>
+            <div class="earth-clouds"></div>
+            <div class="moon"></div>
+        </div>
+    </div>
+
+    <!-- Уран с кольцами -->
+    <div class="planet-wrap" style="top: 62%; right: 6%; animation-delay: -9s;">
+        <div class="planet uranus">
+            <div class="planet-atmosphere"></div>
+        </div>
+    </div>
+
+    <!-- Сатурн -->
+    <div class="saturn-wrap" style="bottom: 6%; right: 10%;">
+        <div class="planet saturn">
+            <div class="planet-atmosphere"></div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         ОКНО ПРИВЕТСТВИЯ
+         ============================================================ -->
+    <div class="welcome-modal" id="welcomeModal">
+        <div class="welcome-content">
+            <div class="welcome-alien">
+                <div class="alien big">
+                    <div class="alien-antenna left"></div>
+                    <div class="alien-antenna right"></div>
+                    <div class="alien-head">
+                        <div class="alien-eye left"></div>
+                        <div class="alien-eye right"></div>
+                        <div class="alien-mouth"></div>
+                    </div>
+                    <div class="alien-body"></div>
+                </div>
+            </div>
+            <h2 class="welcome-title">Привет, землянин! 👽</h2>
+            <p class="welcome-text">
+                Я — <strong>Зорг</strong>, гид с планеты Кеплер-452b.<br>
+                Хочешь, я проведу тебя по всем страницам и расскажу о каждой?
+            </p>
+            <div class="welcome-buttons">
+                <button class="welcome-btn yes" id="guideYes">✅ Да, веди меня!</button>
+                <button class="welcome-btn no" id="guideNo">❌ Нет, я сам</button>
+            </div>
+            <p class="welcome-hint">Я буду сам листать страницы, рассказывать о каждой секции и блокировать скролл, пока говорю.</p>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         КОНТЕНТ
+         ============================================================ -->
+    <div class="content">
+        <div class="top-bar">
+            <div class="logo">✦ COSMOS</div>
+            <div class="controls">
+                <button class="control-btn active" data-lang="ru">RU</button>
+                <button class="control-btn" data-lang="en">EN</button>
+                <button class="control-btn" id="themeBtn" title="Сменить тему">🌙</button>
+                <button class="control-btn" id="soundBtn" title="Звук">🔇</button>
+                <button class="control-btn" id="gameBtn" title="Мини-игра">🎮</button>
+                <button class="burger" id="burger">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+
+        <nav id="mainNav">
+            <a href="#home" data-ru="Главная" data-en="Home">Главная</a>
+            <a href="#planets" data-ru="Планеты" data-en="Planets">Планеты</a>
+            <a href="#solar" data-ru="Система" data-en="System">Система</a>
+            <a href="#facts" data-ru="Факты" data-en="Facts">Факты</a>
+            <a href="#missions" data-ru="Миссии" data-en="Missions">Миссии</a>
+            <a href="#game" data-ru="Игра" data-en="Game">Игра</a>
+        </nav>
+
+        <section class="hero" id="home">
+            <h1 data-ru="Космос" data-en="Cosmos">Космос</h1>
+            <p data-ru="Бесконечное путешествие сквозь звёзды, галактики и тайны Вселенной."
+               data-en="An endless journey through stars, galaxies and mysteries of the Universe.">
+                Бесконечное путешествие сквозь звёзды, галактики и тайны Вселенной.
+            </p>
+            <button class="btn" id="startBtn" data-ru="Начать путешествие" data-en="Start journey">Начать путешествие</button>
+        </section>
+
+        <section id="planets">
+            <h2 class="section-title reveal">Планеты солнечной системы</h2>
+            <div class="grid">
+                <div class="card reveal" data-tilt>
+                    <span class="icon" style="color:#b0a08c;">☿</span>
+                    <h3>Меркурий</h3>
+                    <p>Самая близкая к Солнцу планета. Температура от +430°C днём до −180°C ночью.</p>
+                </div>
+                <div class="card reveal" data-tilt>
+                    <span class="icon" style="color:#f5c542;">♀</span>
+                    <h3>Венера</h3>
+                    <p>Самая горячая планета. Атмосфера из CO₂ создаёт чудовищный парниковый эффект.</p>
+                </div>
+                <div class="card reveal" data-tilt>
+                    <span class="icon" style="color:#e8703a;">♂</span>
+                    <h3>Марс</h3>
+                    <p>Красная планета. Здесь высочайший вулкан Солнечной системы — Олимп (21 км).</p>
+                </div>
+                <div class="card reveal" data-tilt>
+                    <span class="icon" style="color:#c9a063;">♃</span>
+                    <h3>Юпитер</h3>
+                    <p>Крупнейшая планета. Большое Красное Пятно — шторм, бушующий более 350 лет.</p>
+                </div>
+                <div class="card reveal" data-tilt>
+                    <span class="icon" style="color:#d4a95a;">♄</span>
+                    <h3>Сатурн</h3>
+                    <p>Кольца из миллиардов частиц льда и камня. Плотность меньше плотности воды.</p>
+                </div>
+                <div class="card reveal" data-tilt>
+                    <span class="icon" style="color:#74c0fc;">♅</span>
+                    <h3>Уран</h3>
+                    <p>Ледяной гигант, вращающийся «на боку». Ось наклонена почти на 98 градусов.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="solar">
+            <h2 class="section-title reveal">Интерактивная солнечная система</h2>
+            <div class="solar-system reveal">
+                <div class="solar-sun"></div>
+                <div class="orbit orbit-1"><div class="orbit-planet"></div></div>
+                <div class="orbit orbit-2"><div class="orbit-planet"></div></div>
+                <div class="orbit orbit-3"><div class="orbit-planet"></div></div>
+                <div class="orbit orbit-4"><div class="orbit-planet"></div></div>
+                <div class="orbit orbit-5"><div class="orbit-planet"></div></div>
+                <div class="orbit orbit-6"><div class="orbit-planet"></div></div>
+            </div>
+        </section>
+
+        <section id="facts">
+            <h2 class="section-title reveal">Вселенная в цифрах</h2>
+            <div class="facts">
+                <div class="fact reveal">
+                    <div class="fact-number" data-target="13.8" data-decimals="1">0</div>
+                    <div class="fact-label">Млрд лет Вселенной</div>
+                </div>
+                <div class="fact reveal">
+                    <div class="fact-number" data-target="200" data-decimals="0">0</div>
+                    <div class="fact-label">Млрд галактик</div>
+                </div>
+                <div class="fact reveal">
+                    <div class="fact-number" data-target="299792" data-decimals="0">0</div>
+                    <div class="fact-label">Км/с скорость света</div>
+                </div>
+                <div class="fact reveal">
+                    <div class="fact-number" data-target="8" data-decimals="0">0</div>
+                    <div class="fact-label">Планет в системе</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="missions">
+            <h2 class="section-title reveal">История освоения космоса</h2>
+            <div class="timeline">
+                <div class="event reveal">
+                    <div class="event-year">1957</div>
+                    <div class="event-title">Спутник-1</div>
+                    <div class="event-desc">Первый искусственный спутник Земли, запущенный СССР.</div>
+                </div>
+                <div class="event reveal">
+                    <div class="event-year">1961</div>
+                    <div class="event-title">Юрий Гагарин</div>
+                    <div class="event-desc">Первый человек в космосе. Полёт длился 108 минут.</div>
+                </div>
+                <div class="event reveal">
+                    <div class="event-year">1969</div>
+                    <div class="event-title">Аполлон-11</div>
+                    <div class="event-desc">Первая высадка человека на Луну. Нил Армстронг сделал «маленький шаг».</div>
+                </div>
+                <div class="event reveal">
+                    <div class="event-year">1990</div>
+                    <div class="event-title">Хаббл</div>
+                    <div class="event-desc">Запуск космического телескопа, изменившего наше понимание Вселенной.</div>
+                </div>
+                <div class="event reveal">
+                    <div class="event-year">2021</div>
+                    <div class="event-title">Джеймс Уэбб</div>
+                    <div class="event-desc">Самый мощный телескоп, наблюдающий рождение первых галактик.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="game">
+            <h2 class="section-title reveal">🎮 Космический экзамен</h2>
+            <div class="game-container reveal" id="gameContainer">
+                <div class="game-intro" id="gameIntro">
+                    <div class="game-intro-icon">🚀</div>
+                    <h3>Проверь свои знания о космосе!</h3>
+                    <p>10 вопросов. У тебя 15 секунд на каждый. Готов?</p>
+                    <button class="btn" id="gameStartBtn">Начать игру</button>
+                </div>
+
+                <div class="game-play hidden" id="gamePlay">
+                    <div class="game-header">
+                        <div class="game-progress">
+                            <div class="game-progress-bar" id="gameProgressBar"></div>
+                        </div>
+                        <div class="game-stats">
+                            <span>Вопрос: <strong id="gameQuestionNum">1</strong>/10</span>
+                            <span>Очки: <strong id="gameScore">0</strong></span>
+                            <span class="game-timer" id="gameTimer">15</span>
+                        </div>
+                    </div>
+
+                    <div class="game-question" id="gameQuestion">Загрузка...</div>
+                    <div class="game-answers" id="gameAnswers"></div>
+
+                    <div class="game-feedback hidden" id="gameFeedback">
+                        <div class="feedback-text" id="feedbackText"></div>
+                        <button class="btn" id="gameNextBtn">Далее →</button>
+                    </div>
+                </div>
+
+                <div class="game-result hidden" id="gameResult">
+                    <div class="result-stars" id="resultStars">⭐⭐⭐</div>
+                    <h3 class="result-title" id="resultTitle">Отлично!</h3>
+                    <div class="result-score">Твой результат: <strong id="resultScore">0</strong> / 10</div>
+                    <p class="result-message" id="resultMessage"></p>
+                    <button class="btn" id="gameRestartBtn">Играть снова 🔄</button>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="rocket">🚀</div>
+            <div>✦ ПУТЕШЕСТВИЕ В БЕСКОНЕЧНОСТЬ ✦</div>
+        </footer>
+    </div>
+
+    <!-- ГИД -->
+    <div class="guide hidden" id="guide">
+        <div class="guide-bubble" id="guideBubble">
+            <div class="guide-name">Зорг 👽 <span class="guide-status" id="guideStatus">говорит...</span></div>
+            <div class="guide-text" id="guideText">Привет землянин!</div>
+            <div class="guide-controls" id="guideControls">
+                <button class="guide-ctrl" id="guidePause" title="Пауза">⏸️</button>
+                <button class="guide-ctrl" id="guideStop" title="Стоп">⏹️</button>
+                <button class="guide-ctrl" id="guideNext" title="Пропустить">⏭️</button>
+            </div>
+        </div>
+        <div class="guide-avatar" id="guideAvatar">
+            <div class="alien">
+                <div class="alien-antenna left"></div>
+                <div class="alien-antenna right"></div>
+                <div class="alien-head">
+                    <div class="alien-eye left"></div>
+                    <div class="alien-eye right"></div>
+                    <div class="alien-mouth"></div>
+                </div>
+                <div class="alien-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="scroll-lock" id="scrollLock"></div>
+
+    <!-- Гиперпрыжок -->
+    <div class="hyperspace" id="hyperspace"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
